@@ -81,15 +81,15 @@ const ProductsCarousel = () => {
     <section id="produtos" className="section-padding bg-background">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 bg-highlight/20 text-highlight-foreground px-4 py-2 rounded-full mb-4 font-semibold text-sm">
-            <UtensilsCrossed size={16} />
+        <div className="text-center mb-8 sm:mb-12">
+          <span className="inline-flex items-center gap-2 bg-highlight/20 text-highlight-foreground px-3 sm:px-4 py-2 rounded-full mb-4 font-semibold text-xs sm:text-sm">
+            <UtensilsCrossed size={14} className="sm:w-4 sm:h-4" />
             Nossos produtos
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 px-2">
             Comidinhas feitas com <span className="text-primary">amor</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
             Conheça algumas das nossas delícias preparadas especialmente para os pequenos
           </p>
         </div>
@@ -101,11 +101,11 @@ const ProductsCarousel = () => {
             align: 'start',
             loop: true,
           }}
-          className="w-full max-w-6xl mx-auto"
+          className="w-full max-w-6xl mx-auto px-2 sm:px-0"
         >
-          <CarouselContent className="-ml-2 md:-ml-4">
+          <CarouselContent className="-ml-2 sm:-ml-3 md:-ml-4">
             {products.map((product, index) => (
-              <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={index} className="pl-2 sm:pl-3 md:pl-4 basis-[80%] sm:basis-1/2 lg:basis-1/3">
                 <div 
                   className="p-1 cursor-pointer group"
                   onClick={() => setSelectedImage(product)}
@@ -132,8 +132,8 @@ const ProductsCarousel = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden md:flex -left-12" />
-          <CarouselNext className="hidden md:flex -right-12" />
+          <CarouselPrevious className="hidden sm:flex -left-4 sm:-left-6 md:-left-10 lg:-left-12 w-8 h-8 sm:w-10 sm:h-10" />
+          <CarouselNext className="hidden sm:flex -right-4 sm:-right-6 md:-right-10 lg:-right-12 w-8 h-8 sm:w-10 sm:h-10" />
         </Carousel>
 
         {/* Image Lightbox */}

@@ -14,36 +14,36 @@ const Hero = () => {
       <div className="absolute bottom-20 right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl" />
       <div className="absolute top-1/3 right-1/4 w-24 h-24 bg-highlight/20 rounded-full blur-2xl" />
       
-      {/* Floating Hearts */}
-      <div className="absolute top-1/4 left-1/6 text-secondary/30 animate-float">
+      {/* Floating Hearts - Hidden on small mobile */}
+      <div className="absolute top-1/4 left-[10%] text-secondary/30 animate-float hidden sm:block">
         <Heart size={40} fill="currentColor" />
       </div>
-      <div className="absolute bottom-1/3 right-1/5 text-accent/30 animate-float" style={{ animationDelay: '1s' }}>
+      <div className="absolute bottom-1/3 right-[15%] text-accent/30 animate-float hidden sm:block" style={{ animationDelay: '1s' }}>
         <Heart size={32} fill="currentColor" />
       </div>
-      <div className="absolute top-1/2 left-1/4 text-primary/20 animate-float" style={{ animationDelay: '2s' }}>
+      <div className="absolute top-1/2 left-1/4 text-primary/20 animate-float hidden md:block" style={{ animationDelay: '2s' }}>
         <Sparkles size={28} />
       </div>
 
-      <div className="container-custom relative z-10 px-4 md:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container-custom relative z-10 px-4 sm:px-6 md:px-8">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Content */}
           <div className="text-center lg:text-left animate-fade-in">
-            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full mb-6 font-semibold">
-              <Heart size={18} fill="currentColor" />
+            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-3 sm:px-4 py-2 rounded-full mb-4 sm:mb-6 font-semibold text-sm sm:text-base">
+              <Heart size={16} className="sm:w-[18px] sm:h-[18px]" fill="currentColor" />
               <span>Alimentação saudável com amor</span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-4 sm:mb-6 leading-tight">
               Mamãe Que Fez
             </h1>
             
-            <h2 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground mb-8 leading-relaxed">
+            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
               Seu filho mais saudável com{' '}
               <span className="text-primary font-bold">comida de verdade</span>
             </h2>
             
-            <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0">
               Desde 2019 auxiliando mais de <span className="font-bold text-accent">3.000 famílias</span> em Cuiabá-MT 
               com alimentação saudável e inclusiva para bebês e crianças. Comida com gostinho de mãe!
             </p>
@@ -70,34 +70,34 @@ const Hero = () => {
           </div>
           
           {/* Image */}
-          <div className="relative animate-slide-up" style={{ animationDelay: '0.3s' }}>
+          <div className="relative animate-slide-up mt-4 lg:mt-0" style={{ animationDelay: '0.3s' }}>
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 rounded-3xl blur-2xl" />
               <img
                 src="/logo.png"
                 alt="Mamãe Que Fez - Comidinhas saudáveis para bebês e crianças"
-                className="relative w-full max-w-md mx-auto drop-shadow-2xl"
+                className="relative w-full max-w-[280px] sm:max-w-sm md:max-w-md mx-auto drop-shadow-2xl"
               />
             </div>
             
             {/* Stats Card */}
-            <div className="absolute -bottom-4 -left-4 bg-card rounded-2xl shadow-xl p-4 animate-float">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                  <Heart className="text-accent" size={24} fill="currentColor" />
+            <div className="absolute -bottom-2 left-0 sm:-bottom-4 sm:-left-4 bg-card rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 animate-float">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-accent/10 rounded-full flex items-center justify-center">
+                  <Heart className="text-accent w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">+3.000</p>
-                  <p className="text-sm text-muted-foreground">Famílias atendidas</p>
+                  <p className="text-xl sm:text-2xl font-bold text-foreground">+3.000</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Famílias atendidas</p>
                 </div>
               </div>
             </div>
             
             {/* Since Card */}
-            <div className="absolute -top-4 -right-4 bg-card rounded-2xl shadow-xl p-4 animate-float" style={{ animationDelay: '1.5s' }}>
+            <div className="absolute -top-2 right-0 sm:-top-4 sm:-right-4 bg-card rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 animate-float" style={{ animationDelay: '1.5s' }}>
               <div className="text-center">
-                <p className="text-sm text-muted-foreground">Desde</p>
-                <p className="text-2xl font-bold text-primary">2019</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">Desde</p>
+                <p className="text-xl sm:text-2xl font-bold text-primary">2019</p>
               </div>
             </div>
           </div>

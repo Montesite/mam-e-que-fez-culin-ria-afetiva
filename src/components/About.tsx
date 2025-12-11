@@ -5,32 +5,41 @@ const About = () => {
     <section id="sobre" className="section-padding bg-muted/30">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4 font-semibold text-sm">
-            <Heart size={16} fill="currentColor" />
+        <div className="text-center mb-10 sm:mb-16">
+          <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 sm:px-4 py-2 rounded-full mb-4 font-semibold text-xs sm:text-sm">
+            <Heart size={14} className="sm:w-4 sm:h-4" fill="currentColor" />
             Nossa história
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 px-2">
             Conheça a <span className="text-primary">Mamãe Que Fez</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
             Uma história de amor, dedicação e comida de verdade para os pequenos
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Image */}
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-r from-secondary/20 to-accent/20 rounded-3xl blur-xl" />
-            <div className="relative bg-gradient-to-br from-primary/5 to-accent/5 rounded-3xl p-8 border border-border/50">
+            <div className="relative bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-border/50">
               <img
                 src="/logo.png"
                 alt="Mayana - Fundadora da Mamãe Que Fez"
-                className="w-full max-w-sm mx-auto rounded-2xl"
+                className="w-full max-w-[250px] sm:max-w-sm mx-auto rounded-xl sm:rounded-2xl"
               />
             </div>
             
-            {/* Quote Card */}
+            {/* Quote Card - Mobile version inline */}
+            <div className="mt-4 bg-card rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 md:hidden">
+              <Quote className="text-primary/30 mb-2" size={24} />
+              <p className="text-sm text-muted-foreground italic">
+                "Minha empresa é a extensão de quem eu sou"
+              </p>
+              <p className="text-sm font-semibold text-primary mt-2">— Mayana</p>
+            </div>
+            
+            {/* Quote Card - Desktop version */}
             <div className="absolute -bottom-6 -right-6 bg-card rounded-2xl shadow-xl p-6 max-w-xs hidden md:block">
               <Quote className="text-primary/30 mb-2" size={32} />
               <p className="text-sm text-muted-foreground italic">

@@ -32,43 +32,43 @@ const Contact = () => {
     <section id="contato" className="section-padding bg-background">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4 font-semibold text-sm">
-            <Phone size={16} />
+        <div className="text-center mb-10 sm:mb-16">
+          <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 sm:px-4 py-2 rounded-full mb-4 font-semibold text-xs sm:text-sm">
+            <Phone size={14} className="sm:w-4 sm:h-4" />
             Fale conosco
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 px-2">
             Entre em <span className="text-primary">contato</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
             Estamos prontos para atender você e sua família
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {contactInfo.map((info, index) => (
               <div
                 key={index}
-                className="flex items-start gap-4 p-4 bg-muted/50 rounded-2xl card-hover"
+                className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-muted/50 rounded-xl sm:rounded-2xl card-hover"
               >
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <info.icon className="text-primary" size={24} />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <info.icon className="text-primary w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">{info.title}</h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-foreground mb-1 text-sm sm:text-base">{info.title}</h3>
                   {info.link ? (
                     <a
                       href={info.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      className="text-muted-foreground hover:text-primary transition-colors text-sm sm:text-base break-words"
                     >
                       {info.content}
                     </a>
                   ) : (
-                    <p className="text-muted-foreground">{info.content}</p>
+                    <p className="text-muted-foreground text-sm sm:text-base">{info.content}</p>
                   )}
                 </div>
               </div>
@@ -89,9 +89,9 @@ const Contact = () => {
             </div>
 
             {/* CTA Card */}
-            <div className="bg-gradient-to-br from-accent to-accent/80 rounded-3xl p-8 text-accent-foreground mt-8">
-              <h3 className="text-xl font-bold mb-3">Pronto para começar?</h3>
-              <p className="text-accent-foreground/90 mb-6">
+            <div className="bg-gradient-to-br from-accent to-accent/80 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-accent-foreground mt-6 sm:mt-8">
+              <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Pronto para começar?</h3>
+              <p className="text-accent-foreground/90 mb-4 sm:mb-6 text-sm sm:text-base">
                 Entre em contato pelo WhatsApp e descubra como podemos ajudar na alimentação saudável do seu filho!
               </p>
               <a
@@ -110,7 +110,7 @@ const Contact = () => {
 
           {/* Map */}
           <div className="relative">
-            <div className="bg-muted rounded-3xl overflow-hidden h-full min-h-[400px] lg:min-h-full">
+            <div className="bg-muted rounded-2xl sm:rounded-3xl overflow-hidden h-full min-h-[300px] sm:min-h-[400px] lg:min-h-full">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3843.7539682689!2d-56.06!3d-15.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDM2JzAwLjAiUyA1NsKwMDMnMzYuMCJX!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr"
                 width="100%"
@@ -125,20 +125,20 @@ const Contact = () => {
             </div>
             
             {/* Map Overlay Card */}
-            <div className="absolute bottom-4 left-4 right-4 bg-card/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                  <MapPin className="text-primary" size={20} />
+            <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 bg-card/95 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-lg">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <MapPin className="text-primary w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-foreground text-sm">Mamãe Que Fez</p>
-                  <p className="text-xs text-muted-foreground">Cuiabá - MT</p>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-foreground text-xs sm:text-sm">Mamãe Que Fez</p>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground">Cuiabá - MT</p>
                 </div>
                 <a
                   href="https://share.google/ICEIbBCDMFbkUsaUt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary font-semibold text-sm hover:underline"
+                  className="text-primary font-semibold text-xs sm:text-sm hover:underline whitespace-nowrap"
                 >
                   Ver no mapa
                 </a>
