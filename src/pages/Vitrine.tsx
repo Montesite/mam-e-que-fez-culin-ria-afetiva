@@ -123,8 +123,8 @@ const Vitrine = () => {
       </header>
 
       {/* Main Content - iframe */}
-      {/* Height: 100vh - 80px (header) - 63px (badge) = calc(100vh - 143px) */}
-      <main className="flex-1 w-full" style={{ height: 'calc(100vh - 80px - 63px)' }}>
+      {/* Height: 100vh - 80px (header) */}
+      <main className="flex-1 w-full" style={{ height: 'calc(100vh - 80px)' }}>
         <iframe
           src="https://comidinhasmamaequefez.egestor.com.br/vitrine/"
           title="Demonstração de Vitrine"
@@ -132,9 +132,6 @@ const Vitrine = () => {
           style={{ width: '100%', height: '100%', border: 'none' }}
         />
       </main>
-
-      {/* Badge placeholder - 63px height */}
-      <div className="h-[63px] min-h-[63px] w-full flex-shrink-0" />
     </div>
   );
 };
