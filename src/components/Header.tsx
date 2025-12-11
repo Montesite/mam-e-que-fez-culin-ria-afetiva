@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +20,7 @@ const Header = () => {
     { href: '#sobre', label: 'Sobre' },
     { href: '#missao', label: 'Missão' },
     { href: '#produtos', label: 'Produtos' },
+    { href: '/vitrine', label: 'Vitrine', isRoute: true },
     { href: '#servicos', label: 'Serviços' },
     { href: '#contato', label: 'Contato' },
   ];
@@ -47,13 +50,23 @@ const Header = () => {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-foreground/80 hover:text-primary font-semibold transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-            >
-              {link.label}
-            </a>
+            link.isRoute ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="text-foreground/80 hover:text-primary font-semibold transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-foreground/80 hover:text-primary font-semibold transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            )
           ))}
           <a
             href="https://wa.me/5565999999999"
@@ -83,14 +96,25 @@ const Header = () => {
       >
         <nav className="flex flex-col p-4 gap-2">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={handleNavClick}
-              className="text-foreground/80 hover:text-primary hover:bg-muted font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
-            >
-              {link.label}
-            </a>
+            link.isRoute ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={handleNavClick}
+                className="text-foreground/80 hover:text-primary hover:bg-muted font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={handleNavClick}
+                className="text-foreground/80 hover:text-primary hover:bg-muted font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
+              >
+                {link.label}
+              </a>
+            )
           ))}
           <a
             href="https://wa.me/5565999999999"
