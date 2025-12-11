@@ -1,6 +1,14 @@
 import { useEffect, useState, useCallback } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
-import { UtensilsCrossed, ChevronLeft, ChevronRight } from 'lucide-react';
+import { UtensilsCrossed, X } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from '@/components/ui/carousel';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 
 import bolinhoCenoura from '@/assets/products/bolinho-cenoura.jpg';
 import fase1ArrozFeijao from '@/assets/products/fase1-arroz-feijao.jpg';
@@ -55,38 +63,19 @@ const products = [
 ];
 
 const ProductsCarousel = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
+  const [api, setApi] = useState<CarouselApi>();
+  const [selectedImage, setSelectedImage] = useState<typeof products[0] | null>(null);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    
-    onSelect();
-    emblaApi.on('select', onSelect);
-    
-    // Auto-play every 3 seconds
+    if (!api) return;
+
+    // Auto-play every 3 seconds - doesn't pause on hover
     const autoplay = setInterval(() => {
-      emblaApi.scrollNext();
+      api.scrollNext();
     }, 3000);
 
-    return () => {
-      emblaApi.off('select', onSelect);
-      clearInterval(autoplay);
-    };
-  }, [emblaApi, onSelect]);
+    return () => clearInterval(autoplay);
+  }, [api]);
 
   return (
     <section id="produtos" className="section-padding bg-background">
@@ -106,68 +95,69 @@ const ProductsCarousel = () => {
         </div>
 
         {/* Carousel */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Main Image */}
-          <div className="overflow-hidden rounded-3xl" ref={emblaRef}>
-            <div className="flex">
-              {products.map((product, index) => (
-                <div
-                  key={index}
-                  className="flex-[0_0_100%] min-w-0"
+        <Carousel
+          setApi={setApi}
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          className="w-full max-w-6xl mx-auto"
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {products.map((product, index) => (
+              <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                <div 
+                  className="p-1 cursor-pointer group"
+                  onClick={() => setSelectedImage(product)}
                 >
-                  <div className="relative aspect-[4/3] md:aspect-[16/10]">
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="relative overflow-hidden rounded-2xl bg-card border border-border/50 card-hover">
+                    <div className="aspect-square">
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
                     {/* Overlay with info */}
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 via-foreground/50 to-transparent p-6 md:p-8">
-                      <span className="inline-block bg-accent text-accent-foreground text-xs md:text-sm font-semibold px-3 py-1 rounded-full mb-2">
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 via-foreground/50 to-transparent p-4">
+                      <span className="inline-block bg-accent text-accent-foreground text-xs font-semibold px-2 py-1 rounded-full mb-1">
                         {product.phase}
                       </span>
-                      <h3 className="text-xl md:text-2xl font-bold text-background">
+                      <h3 className="text-sm md:text-base font-bold text-background line-clamp-2">
                         {product.title}
                       </h3>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Navigation Buttons */}
-          <button
-            onClick={scrollPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-background transition-colors z-10"
-            aria-label="Anterior"
-          >
-            <ChevronLeft className="text-foreground" size={24} />
-          </button>
-          <button
-            onClick={scrollNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-background transition-colors z-10"
-            aria-label="Próximo"
-          >
-            <ChevronRight className="text-foreground" size={24} />
-          </button>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-2 mt-6">
-            {products.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => emblaApi?.scrollTo(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === selectedIndex
-                    ? 'w-8 bg-primary'
-                    : 'bg-primary/30 hover:bg-primary/50'
-                }`}
-                aria-label={`Ir para slide ${index + 1}`}
-              />
+              </CarouselItem>
             ))}
-          </div>
-        </div>
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:flex -left-12" />
+          <CarouselNext className="hidden md:flex -right-12" />
+        </Carousel>
+
+        {/* Image Lightbox */}
+        <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+          <DialogContent className="max-w-4xl p-0 overflow-hidden bg-transparent border-none">
+            {selectedImage && (
+              <div className="relative">
+                <img
+                  src={selectedImage.image}
+                  alt={selectedImage.title}
+                  className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 via-foreground/60 to-transparent p-6 rounded-b-lg">
+                  <span className="inline-block bg-accent text-accent-foreground text-sm font-semibold px-3 py-1 rounded-full mb-2">
+                    {selectedImage.phase}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-bold text-background">
+                    {selectedImage.title}
+                  </h3>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
 
         {/* CTA */}
         <div className="text-center mt-12">
