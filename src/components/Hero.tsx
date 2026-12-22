@@ -50,7 +50,7 @@ const Hero = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
-                href="https://wa.me/5565999999999"
+                href="https://wa.me/5565999502007"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent inline-flex items-center justify-center gap-2"

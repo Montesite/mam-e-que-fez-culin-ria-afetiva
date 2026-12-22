@@ -89,7 +89,7 @@ const Services = () => {
               na alimentação saudável do seu filho!
             </p>
             <a
-              href="https://wa.me/5565999999999"
+              href="https://wa.me/5565999502007"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-accent inline-flex items-center gap-2"
